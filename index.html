@@ -1,0 +1,2902 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LA CASA BURGUER | Cardápio Online</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Pacifico&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #223e3e;
+            --secondary: #656c6c;
+            --dark: #2E2E2E;
+            --light: #f9f9f9;
+            --success: #4CAF50;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            background-color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header e Navegação */
+        header {
+            background-color: #fff;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            position: relative;
+        }
+
+        /* Logo com imagem */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-image {
+            width: 70px;
+            height: 70px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .logo-image[src=""] {
+            background: linear-gradient(135deg, var(--primary) 0%, #2c5a59 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            text-align: center;
+            padding: 5px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--dark);
+            line-height: 1;
+            letter-spacing: 1.5px;
+        }
+
+        .logo span {
+            color: var(--primary);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-subtitle {
+            font-size: 10px;
+            color: #666;
+            margin-top: 2px;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        /* Menu de navegação */
+        .nav-menu {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s ease;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        /* Botão menu mobile */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--dark);
+            cursor: pointer;
+            padding: 5px;
+            z-index: 1001;
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 24px;
+            color: var(--dark);
+            cursor: pointer;
+            margin-left: 20px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--primary);
+            color: white;
+            font-size: 12px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #ff8c00 100%);
+            color: white;
+            padding: 60px 20px;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .hero-text {
+            text-align: center;
+            max-width: 600px;
+        }
+
+        .hero h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.95;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border: 5px solid white;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image img:hover {
+            transform: scale(1.03);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--dark);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid var(--dark);
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Seção Cardápio */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* Filtros de Categoria - ATUALIZADO */
+        .category-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .category-btn {
+            padding: 8px 20px;
+            background-color: #f1f1f1;
+            border: none;
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .category-btn i {
+            font-size: 16px;
+        }
+
+        .category-btn.active,
+        .category-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Grid do Cardápio */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .menu-item {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .item-image {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .menu-item:hover .item-image img {
+            transform: scale(1.05);
+        }
+
+        .item-info {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .item-info p {
+            color: #666;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        .item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            gap: 10px;
+        }
+
+        .price {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary);
+            flex: 1;
+        }
+
+        .add-to-cart {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .add-to-cart:hover {
+            background-color: #2c5a59;
+            transform: translateY(-2px);
+        }
+
+        /* Sidebar do Carrinho */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 1100;
+            transition: right 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            flex-shrink: 0;
+        }
+
+        .cart-header h3 {
+            font-size: 1.3rem;
+            color: var(--dark);
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .cart-item-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-info h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-info p {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quantity-btn {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: none;
+            background-color: #f0f0f0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .item-quantity {
+            font-weight: 600;
+            min-width: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .remove-item {
+            background: none;
+            border: none;
+            color: #ff4444;
+            cursor: pointer;
+            font-size: 16px;
+            margin-left: 5px;
+        }
+
+        .cart-footer {
+            padding: 15px;
+            border-top: 1px solid #eee;
+            background-color: white;
+            flex-shrink: 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .cart-total span:last-child {
+            color: var(--primary);
+        }
+
+        .whatsapp-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 12px;
+            background-color: #25D366;
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #1da851;
+        }
+
+        /* Overlay do Carrinho */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1050;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+        }
+
+        .cart-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Modal de Checkout - CORREÇÃO IMPORTANTE */
+        .checkout-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1200;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+            padding: 20px;
+        }
+
+        .checkout-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .checkout-form {
+            background-color: white;
+            border-radius: var(--border-radius);
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow);
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .checkout-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .checkout-header h3 {
+            font-size: 1.3rem;
+            color: var(--dark);
+        }
+
+        .close-checkout {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .checkout-body {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease;
+            background-color: white;
+            color: var(--dark);
+            display: block;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(34, 62, 62, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        .payment-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .payment-option {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .payment-option input {
+            display: none;
+        }
+
+        .payment-option label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .payment-option label i {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: #666;
+        }
+
+        .payment-option input:checked + label {
+            border-color: var(--primary);
+            background-color: rgba(34, 62, 62, 0.05);
+        }
+
+        .payment-option input:checked + label i {
+            color: var(--primary);
+        }
+
+        .checkout-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .send-whatsapp-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 15px;
+            background-color: #25D366;
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .send-whatsapp-btn:hover {
+            background-color: #1da851;
+        }
+
+        /* Modal de Chave PIX */
+        .pix-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1300;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+            padding: 20px;
+        }
+
+        .pix-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .pix-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            width: 100%;
+            max-width: 500px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            max-height: 90vh;
+        }
+
+        .pix-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #32CD32 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .pix-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .pix-header p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .pix-body {
+            padding: 25px;
+            text-align: center;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .pix-key-container {
+            background-color: #f9f9f9;
+            border: 2px dashed #32CD32;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .pix-key-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .pix-key-value {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary);
+            word-break: break-all;
+            padding: 10px;
+            background-color: white;
+            border-radius: 5px;
+            border: 1px solid #eee;
+            margin: 10px 0;
+        }
+
+        .copy-pix-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .copy-pix-btn:hover {
+            background-color: #2c5a59;
+            transform: translateY(-2px);
+        }
+
+        .copy-pix-btn.copied {
+            background-color: var(--success);
+        }
+
+        .pix-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .pix-footer p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .pix-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .confirm-pix-btn {
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .confirm-pix-btn:hover {
+            background-color: #1da851;
+        }
+
+        .back-to-checkout-btn {
+            background-color: #f0f0f0;
+            color: var(--dark);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .back-to-checkout-btn:hover {
+            background-color: #e0e0e0;
+        }
+
+        .pix-icon {
+            color: #32CD32;
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .payment-warning {
+            background-color: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            text-align: left;
+            margin: 20px 0;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-top {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+
+        /* Seção de Localização da Lanchonete */
+        .location-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .location-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .location-photo-container {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .location-photo-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .location-photo {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .location-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .location-photo-container:hover .location-overlay {
+            opacity: 1;
+        }
+
+        .location-icon {
+            color: white;
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .location-text {
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .location-address {
+            font-size: 1rem;
+            margin-top: 10px;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+
+        .open-map-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .open-map-btn:hover {
+            background-color: #2c5a59;
+            transform: translateY(-2px);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .footer-column p {
+            opacity: 0.8;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+            font-size: 0.85rem;
+        }
+
+        /* Botão Flutuante do WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #1da851;
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .whatsapp-float::after {
+            content: 'Pedir pelo WhatsApp';
+            position: absolute;
+            right: 70px;
+            white-space: nowrap;
+            background-color: #25D366;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .whatsapp-float:hover::after {
+            opacity: 1;
+        }
+
+        /* Responsividade Desktop */
+        @media (min-width: 769px) {
+            .hero {
+                padding: 80px 20px;
+            }
+            
+            .hero-content {
+                flex-direction: row;
+                justify-content: space-between;
+                gap: 60px;
+            }
+            
+            .hero-text {
+                text-align: left;
+                flex: 1;
+            }
+            
+            .hero h2 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+                margin-left: 0;
+                margin-right: 0;
+            }
+            
+            .hero-image {
+                flex: 1;
+                max-width: 600px;
+            }
+            
+            .cta-button {
+                padding: 15px 35px;
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                margin: 60px 0 40px;
+            }
+            
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+            
+            .category-filter {
+                gap: 15px;
+                margin-bottom: 40px;
+            }
+            
+            .category-btn {
+                padding: 10px 25px;
+                font-size: 1rem;
+            }
+            
+            .menu-grid {
+                gap: 30px;
+                margin-bottom: 60px;
+            }
+            
+            .item-image {
+                height: 200px;
+            }
+            
+            .item-info {
+                padding: 20px;
+            }
+            
+            .item-info h3 {
+                font-size: 1.4rem;
+            }
+            
+            .item-info p {
+                font-size: 0.95rem;
+            }
+            
+            .add-to-cart {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+            
+            .cart-sidebar {
+                max-width: 400px;
+                right: -400px;
+            }
+            
+            .cart-item-image {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .cart-item-info h4 {
+                font-size: 1.1rem;
+            }
+            
+            .cart-total {
+                font-size: 1.3rem;
+            }
+            
+            footer {
+                padding: 60px 0 30px;
+                margin-top: 60px;
+            }
+            
+            .footer-column h3 {
+                font-size: 1.3rem;
+            }
+            
+            .form-row {
+                gap: 20px;
+            }
+            
+            .logo h1 {
+                font-size: 36px;
+            }
+            
+            .logo-subtitle {
+                font-size: 11px;
+            }
+            
+            .logo-image {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .pix-content {
+                max-width: 500px;
+            }
+            
+            .location-section {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+                padding: 30px;
+            }
+            
+            .location-info {
+                flex: 1;
+                padding-right: 30px;
+            }
+            
+            .location-photo-container {
+                flex: 1;
+                max-width: 500px;
+            }
+            
+            .location-photo {
+                height: 300px;
+            }
+            
+            /* Ajustes para botões PIX em desktop */
+            .copy-pix-btn {
+                width: auto;
+                display: inline-flex;
+                margin-bottom: 0;
+            }
+            
+            .pix-buttons {
+                flex-direction: row;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .confirm-pix-btn,
+            .back-to-checkout-btn {
+                width: auto;
+                min-width: 200px;
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 12px 15px;
+            }
+            
+            .logo h1 {
+                font-size: 24px;
+            }
+            
+            .logo-image {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                background-color: white;
+                flex-direction: column;
+                justify-content: flex-start;
+                padding-top: 80px;
+                gap: 0;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                transition: right 0.4s ease;
+                z-index: 1000;
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .nav-link {
+                display: block;
+                padding: 15px 25px;
+                width: 100%;
+                border-bottom: 1px solid #f0f0f0;
+                font-size: 18px;
+            }
+            
+            .nav-link.active::after {
+                display: none;
+            }
+            
+            .nav-link.active {
+                background-color: rgba(77, 120, 115, 0.1);
+            }
+            
+            .cart-icon {
+                margin-left: auto;
+                margin-right: 15px;
+            }
+            
+            .hero {
+                padding: 40px 20px;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 0.95rem;
+            }
+            
+            .hero-image {
+                max-width: 400px;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .category-filter {
+                justify-content: center;
+                gap: 8px;
+            }
+            
+            .category-btn {
+                padding: 8px 15px;
+                font-size: 0.85rem;
+            }
+            
+            .add-to-cart {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+            
+            .footer-top {
+                padding: 15px 0;
+            }
+            
+            .location-photo-container {
+                max-width: 350px;
+            }
+            
+            .location-photo {
+                height: 200px;
+            }
+            
+            .payment-option {
+                min-width: calc(50% - 5px);
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .whatsapp-float {
+                width: 55px;
+                height: 55px;
+                font-size: 28px;
+                bottom: 15px;
+                right: 15px;
+            }
+            
+            .whatsapp-float::after {
+                display: none;
+            }
+            
+            .pix-content {
+                max-width: 100%;
+            }
+            
+            .pix-buttons {
+                flex-direction: column;
+            }
+            
+            .pix-key-value {
+                font-size: 16px;
+            }
+            
+            /* CORREÇÃO PARA CARRINHO EM MOBILE */
+            .cart-sidebar {
+                top: auto;
+                bottom: 0;
+                height: 80vh;
+                border-radius: 20px 20px 0 0;
+                box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
+                transition: bottom 0.4s ease;
+                right: 0;
+            }
+            
+            .cart-sidebar.active {
+                bottom: 0;
+            }
+            
+            .cart-header {
+                padding: 15px;
+                position: sticky;
+                top: 0;
+                background: white;
+                z-index: 1;
+                border-bottom: 1px solid #eee;
+            }
+            
+            .cart-items {
+                flex: 1;
+                overflow-y: auto;
+                padding: 15px;
+                max-height: calc(70vh - 150px);
+            }
+            
+            .cart-footer {
+                padding: 12px 15px;
+                position: sticky;
+                bottom: 0;
+                background: white;
+                box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+                z-index: 1;
+            }
+            
+            .cart-total {
+                font-size: 1.1rem;
+                margin-bottom: 10px;
+            }
+            
+            .whatsapp-btn {
+                padding: 10px;
+                font-size: 0.95rem;
+            }
+            
+            .cart-item {
+                padding: 10px 0;
+                margin-bottom: 10px;
+                align-items: flex-start;
+            }
+            
+            .cart-item-image {
+                width: 45px;
+                height: 45px;
+                margin-right: 10px;
+            }
+            
+            .cart-item-info h4 {
+                font-size: 0.95rem;
+                margin-bottom: 3px;
+            }
+            
+            .cart-item-info p {
+                font-size: 0.85rem;
+            }
+            
+            .cart-item-controls {
+                margin-top: 5px;
+                width: 100%;
+                justify-content: flex-start;
+            }
+            
+            /* Ajustes para modais em mobile */
+            .checkout-modal,
+            .pix-modal {
+                padding: 10px;
+                align-items: flex-end;
+            }
+            
+            .checkout-form,
+            .pix-content {
+                max-height: 85vh;
+                border-radius: 15px 15px 0 0;
+            }
+            
+            .checkout-body,
+            .pix-body {
+                padding: 15px;
+            }
+            
+            .send-whatsapp-btn,
+            .confirm-pix-btn,
+            .back-to-checkout-btn {
+                padding: 14px;
+                font-size: 1rem;
+            }
+            
+            /* CORREÇÃO PARA PIX MODAL EM MOBILE */
+            .pix-content {
+                display: flex;
+                flex-direction: column;
+                max-height: 85vh;
+            }
+            
+            .pix-body {
+                flex: 1;
+                overflow-y: auto;
+                padding: 15px;
+            }
+            
+            .pix-footer {
+                padding: 15px;
+                border-top: 1px solid #eee;
+                background: white;
+                flex-shrink: 0;
+            }
+            
+            .pix-buttons {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .confirm-pix-btn,
+            .back-to-checkout-btn {
+                display: block !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                width: 100%;
+                padding: 12px;
+                font-size: 0.95rem;
+            }
+            
+            /* Botão Copiar Chave PIX no mobile - NOVO */
+            .mobile-copy-pix-btn {
+                display: flex !important;
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            
+            /* Esconder o botão copiar do corpo em mobile */
+            .pix-body .copy-pix-btn {
+                display: none;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .logo h1 {
+                font-size: 20px;
+            }
+            
+            .logo-subtitle {
+                font-size: 9px;
+            }
+            
+            .logo-image {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+            
+            .hero p {
+                font-size: 0.9rem;
+            }
+            
+            .hero-image {
+                max-width: 300px;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .category-btn {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+            
+            .item-image {
+                height: 150px;
+            }
+            
+            .add-to-cart {
+                padding: 5px 10px;
+                font-size: 0.75rem;
+            }
+            
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+                bottom: 10px;
+                right: 10px;
+            }
+            
+            .pix-key-value {
+                font-size: 14px;
+            }
+            
+            .location-photo-container {
+                max-width: 300px;
+            }
+            
+            .location-photo {
+                height: 180px;
+            }
+            
+            .payment-option {
+                min-width: 100%;
+            }
+            
+            .checkout-modal,
+            .pix-modal {
+                padding: 5px;
+            }
+            
+            /* CORREÇÕES ADICIONAIS PARA TELAS PEQUENAS */
+            .cart-sidebar {
+                height: 85vh;
+            }
+            
+            .cart-items {
+                max-height: calc(75vh - 140px);
+                padding: 12px;
+            }
+            
+            .cart-item {
+                flex-wrap: wrap;
+                padding: 8px 0;
+                margin-bottom: 8px;
+            }
+            
+            .cart-item-info {
+                min-width: 60%;
+            }
+            
+            .cart-item-controls {
+                width: 100%;
+                justify-content: space-between;
+                margin-top: 8px;
+                padding-top: 8px;
+                border-top: 1px dashed #f0f0f0;
+            }
+            
+            .cart-footer {
+                padding: 10px 12px;
+            }
+            
+            .cart-total {
+                font-size: 1rem;
+                margin-bottom: 8px;
+            }
+            
+            .whatsapp-btn {
+                padding: 8px 10px;
+                font-size: 0.9rem;
+            }
+            
+            .checkout-body {
+                padding: 12px;
+                max-height: 60vh;
+                overflow-y: auto;
+            }
+            
+            .checkout-footer {
+                padding: 12px;
+            }
+            
+            .form-group {
+                margin-bottom: 15px;
+            }
+            
+            .form-group input,
+            .form-group textarea,
+            .form-group select {
+                padding: 10px;
+                font-size: 16px; /* Importante para iOS */
+            }
+            
+            .payment-option label {
+                padding: 12px 8px;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Overlay para menu mobile */
+        .nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+        }
+        
+        .nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Scrollbar personalizada */
+        .checkout-form::-webkit-scrollbar,
+        .cart-items::-webkit-scrollbar,
+        .pix-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .checkout-form::-webkit-scrollbar-track,
+        .cart-items::-webkit-scrollbar-track,
+        .pix-content::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        .checkout-form::-webkit-scrollbar-thumb,
+        .cart-items::-webkit-scrollbar-thumb,
+        .pix-content::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 3px;
+        }
+        
+        .checkout-form::-webkit-scrollbar-thumb:hover,
+        .cart-items::-webkit-scrollbar-thumb:hover,
+        .pix-content::-webkit-scrollbar-thumb:hover {
+            background: #a1a1a1;
+        }
+        
+        /* Correção para formulários em iOS */
+        input, textarea, select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            border-radius: 8px;
+        }
+        
+        /* Evitar zoom em inputs no iOS */
+        @media screen and (max-width: 768px) {
+            input, textarea, select {
+                font-size: 16px !important;
+            }
+        }
+        
+        /* Indicador de scroll para carrinho em mobile */
+        @media (max-width: 768px) {
+            .cart-items::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: 20px;
+                background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.9));
+                pointer-events: none;
+                opacity: 0;
+                transition: opacity 0.3s ease;
+            }
+            
+            .cart-items.has-scroll::after {
+                opacity: 1;
+            }
+        }
+        
+        /* Garantir que botões do PIX sejam visíveis */
+        .mobile-copy-pix-btn {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-copy-pix-btn {
+                display: flex !important;
+            }
+        }
+
+        /* GARANTIR QUE OS FORMULÁRIOS APAREÇAM - CORREÇÃO FINAL */
+        .checkout-modal {
+            display: none;
+        }
+        
+        .checkout-modal.active {
+            display: flex;
+        }
+        
+        .pix-modal {
+            display: none;
+        }
+        
+        .pix-modal.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <img src="../img/logo.jpg" class="logo-image" alt="Logo LA CASA BURGUER">
+                <div class="logo-text">
+                    <h1>LA CASA <span>BURGUER</span></h1>
+                    <div class="logo-subtitle">MELHOR SABOR ESTA AQUI!</div>
+                </div>
+            </a>
+
+            <!-- Menu de Navegação -->
+            <nav class="nav-menu" id="navMenu">
+                <a href="#" class="nav-link active">Início</a>
+                <a href="#menu" class="nav-link">Cardápio</a>
+                <a href="#contact" class="nav-link">Contato</a>
+            </nav>
+
+            <!-- Ícone do Carrinho -->
+            <div class="cart-icon" id="cartToggle">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+
+            <!-- Botão Menu Hambúrguer -->
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Overlay para menu mobile -->
+        <div class="nav-overlay" id="navOverlay"></div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h2>Os melhores lanches da região</h2>
+                    <p>Sabores incríveis, ingredientes frescos e entrega rápida. Faça seu pedido online e receba onde estiver!</p>
+                    <a href="#menu" class="cta-button">Ver Cardápio</a>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1607013251379-e6eecfffe234?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Hambúrguer delicioso">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Cardápio -->
+    <section id="menu">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nosso Cardápio</h2>
+            </div>
+
+            <!-- Filtros de Categoria - ATUALIZADO -->
+            <div class="category-filter">
+                <button class="category-btn active" data-category="hamburgueres">
+                    <i class="fas fa-hamburger"></i> Hamburgueres
+                </button>
+                <button class="category-btn" data-category="especiais">
+                    <i class="fas fa-crown"></i> Especiais
+                </button>
+                <button class="category-btn" data-category="pasteis">
+                    <i class="fas fa-pastafarianism"></i> Pastéis
+                </button>
+                <button class="category-btn" data-category="paoarabe">
+                    <i class="fas fa-bread-slice"></i> Pão Árabe
+                </button>
+                <button class="category-btn" data-category="salgados">
+                    <i class="fas fa-drumstick-bite"></i> Salgados
+                </button>
+                <button class="category-btn" data-category="batata">
+                    <i class="fas fa-potato"></i> Batata Frita
+                </button>
+                <button class="category-btn" data-category="sucos">
+                    <i class="fas fa-glass-whiskey"></i> Sucos
+                </button>
+                <button class="category-btn" data-category="refrigerantes">
+                    <i class="fas fa-wine-bottle"></i> Refrigerantes
+                </button>
+                <button class="category-btn" data-category="agua">
+                    <i class="fas fa-tint"></i> Água
+                </button>
+            </div>
+
+            <!-- Grid do Cardápio -->
+            <div class="menu-grid" id="menuGrid">
+                <!-- Itens do cardápio serão gerados via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sidebar do Carrinho -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Seu Carrinho</h3>
+            <button class="close-cart" id="closeCart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p style="text-align: center; padding: 40px 20px; color: #999;" id="emptyCartMessage">Seu carrinho está vazio</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">R$ 0,00</span>
+            </div>
+            <button class="whatsapp-btn" id="whatsappCheckout">
+                <i class="fab fa-whatsapp"></i> Finalizar Pedido
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal de Checkout/Formulário de Dados -->
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="checkout-form">
+            <div class="checkout-header">
+                <h3>Informações para Entrega</h3>
+                <button class="close-checkout" id="closeCheckout">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="checkout-body">
+                <form id="customerForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="customerName">Nome Completo *</label>
+                            <input type="text" id="customerName" name="customerName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="customerPhone">Telefone/WhatsApp *</label>
+                            <input type="tel" id="customerPhone" name="customerPhone" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="customerAddress">Endereço Completo *</label>
+                        <input type="text" id="customerAddress" name="customerAddress" placeholder="Rua, Número, Bairro" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Forma de Pagamento *</label>
+                        <div class="payment-options">
+                            <div class="payment-option">
+                                <input type="radio" id="paymentCash" name="paymentMethod" value="Dinheiro" checked>
+                                <label for="paymentCash">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                    <span>Dinheiro</span>
+                                </label>
+                            </div>
+                            <div class="payment-option">
+                                <input type="radio" id="paymentCard" name="paymentMethod" value="Cartão">
+                                <label for="paymentCard">
+                                    <i class="fas fa-credit-card"></i>
+                                    <span>Cartão</span>
+                                </label>
+                            </div>
+                            <div class="payment-option">
+                                <input type="radio" id="paymentPix" name="paymentMethod" value="PIX">
+                                <label for="paymentPix">
+                                    <i class="fas fa-qrcode"></i>
+                                    <span>PIX</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="changeFor">Troco para (se for dinheiro)</label>
+                        <input type="text" id="changeFor" name="changeFor" placeholder="Ex: R$ 50,00">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="customerNotes">Observações do Pedido</label>
+                        <textarea id="customerNotes" name="customerNotes" placeholder="Alguma observação sobre o pedido? Ex: sem cebola, ponto da carne, etc."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="checkout-footer">
+                <button class="send-whatsapp-btn" id="sendWhatsApp">
+                    <i class="fab fa-whatsapp"></i> Enviar Pedido via WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Chave PIX -->
+    <div class="pix-modal" id="pixModal">
+        <div class="pix-content">
+            <div class="pix-header">
+                <i class="fas fa-qrcode pix-icon"></i>
+                <h3>Pagamento via PIX</h3>
+                <p>Copie a chave PIX abaixo para realizar o pagamento</p>
+            </div>
+            <div class="pix-body">
+                <p>Após copiar a chave PIX, realize o pagamento no seu aplicativo bancário e confirme o pedido.</p>
+                
+                <div class="pix-key-container">
+                    <span class="pix-key-label">Chave PIX (CNPJ/CPF):</span>
+                    <div class="pix-key-value" id="pixKeyValue">45156937000199</div>
+                    <button class="copy-pix-btn" id="copyPixBtnDesktop">
+                        <i class="far fa-copy"></i> Copiar Chave PIX
+                    </button>
+                </div>
+
+                <div class="payment-warning">
+                    <strong><i class="fas fa-exclamation-circle"></i> Importante:</strong><br>
+                    1. Copie a chave PIX acima<br>
+                    2. Abra seu aplicativo bancário<br>
+                    3. Cole a chave no campo PIX<br>
+                    4. Confirme o pagamento<br>
+                    5. Volte aqui e clique em "Já efetuei o pagamento"
+                </div>
+            </div>
+            <div class="pix-footer">
+                <p>Após efetuar o pagamento, clique no botão abaixo para enviar o pedido.</p>
+                <div class="pix-buttons">
+                    <button class="copy-pix-btn mobile-copy-pix-btn" id="copyPixBtnMobile">
+                        <i class="far fa-copy"></i> Copiar Chave PIX
+                    </button>
+                    <button class="confirm-pix-btn" id="confirmPixBtn">
+                        <i class="fab fa-whatsapp"></i> Já efetuei o pagamento
+                    </button>
+                    <button class="back-to-checkout-btn" id="backToCheckoutBtn">
+                        <i class="fas fa-arrow-left"></i> Voltar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <!-- Seção de Localização da Lanchonete -->
+        <div class="footer-top">
+            <div class="container">
+                <div class="location-section">
+                    <div class="location-info">
+                        <h3 class="location-title">Nossa Localização</h3>
+                        <p class="location-address">
+                            <i class="fas fa-map-marker-alt"></i> Rua Carlos Cornélio, Centro - Próximo à Praça Central<br>
+                            <i class="fas fa-clock"></i> Terça a Domingo: 17h às 22:40h
+                        </p>
+                        <p>Venha nos visitar ou faça seu pedido para delivery!</p>
+                        <a href="https://www.google.com/maps?q=Rua+Carlos+Cornélio,+Centro" target="_blank" class="open-map-btn">
+                            <i class="fas fa-map-marked-alt"></i> Ver no Google Maps
+                        </a>
+                    </div>
+                    <div class="location-photo-container" id="locationPhoto">
+                        <img src="localizacao.jpg" alt="Localização da LA CASA BURGUER" class="location-photo">
+                        <div class="location-overlay">
+                            <i class="fas fa-map-marker-alt location-icon"></i>
+                            <span class="location-text">Clique para ver no mapa</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>LA CASA BURGUER</h3>
+                    <p>Há mais de 3 anos servindo os melhores lanches da cidade com qualidade e sabor incomparáveis.</p>
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/lacasaburguerr01?igsh=MTR0cHlucXVpcDU1cw%3D%3D&utm_source=qr"><i class="fab fa-instagram"></i></a>
+                        <a href="https://l.instagram.com/?u=https%3A%2F%2Fwa.me%2Fmessage%2FY42W44OQR32QF1%3Futm_source%3Dig%26utm_medium%3Dsocial%26utm_content%3Dlink_in_bio%26fbclid%3DPAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGnQyYV2OIrEVQbTSQaDOWLDvnoWO01qJTuy6L45gqSbPXW5L3S8ciUIWX5UD0_aem_SFOh9hQgxkjiSu3vRz6-kw&e=AT2m9yrLJe5zWiqo5hpyXgfvczxSgN33eVQRYA0h4oIeX-EAttoaqe55F3FTdo7e7OgJ-bu6uGK3dsRUwx9FikwW7TdjoTEGVcDPIXsrbg"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Horário de Funcionamento</h3>
+                    <p>Terça a Domingo: 17h às 22:40h</p>
+                    <p>Fechado às segundas-feiras</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Rua Carlos Cornélio, - Centro</p>
+                    <p><i class="fas fa-phone"></i> (55) 87 9 8119-3590</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; LA CASA BURGUER</p>
+                <p>&copy; CRIADO por ACR DEVELOPER</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão flutuante do WhatsApp -->
+    <a href="https://wa.me/5587981193590" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Dados do cardápio COMPLETO atualizado
+        const menuItems = [
+            // HAMBÚRGUERES (inclui BAURU)
+            { id: 1, name: "BAURU", description: "Mussarela, presunto e salada.", price: 8.00, category: "hamburgueres", image: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxMTEhUTExMVEhUXFRUVFRUVFxUVFRUVFRUWFhUVFRUYHSggGBolHRUVITEhJSkrLi4uFx8zODMsNygtLisBCgoKDg0OGxAQGy0fICUtLS0tLS8tLS0vLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLf/AABEIALcBEwMBIgACEQEDEQH/xAAbAAACAgMBAAAAAAAAAAAAAAAEBQIDAAEGB//EAD0QAAEDAgMFBQUHBAEFAQAAAAEAAgMEEQUhMQYSQVFhEyJxgZEUMlKhwQdCYpKx0fAjM3LhFWOCg6LSU//EABoBAAMBAQEBAAAAAAAAAAAAAAIDBAEABQb/xAAsEQADAAIBBAIBAwMFAQAAAAAAAQIDESEEEjFBE1EiFDJhgZGhI0JxsfAF/9oADAMBAAIRAxEAPwBwArgq3KTV8wz3UWBbuoXUboTQ6nlsmMVQksRRsFynY7a8AWl7H9PNcJdjTAWlFU0ZsqMTiJaR0Xu4u5xyeZelXB5bXxDfNuaHAI0Kd4nh265bo8L3lPqt6KeNCMOcmNJQyPXQ0mBC+YXQ0eGtAVEYW/Iq7lHHx4I7im9DhAHBdG6BoQ8htonLHK9AKu43BRNARDKIJaawhEUldcolaOrG9bGLaYKiaEImN/VDTuvoUbyQvLJeyvSAJYQtx0oU+zKtY0lD3z9jJdpeDTKcK4UwVkTeivWmU2wB8I5KoxBGTNQUzStQHgtbZWsAQAktqrm1IXGd+gzJQVPbXU43LgnWzHMCBnp02bHdVS065MU0J2xEK0MRL22Q0s9kfBq7iXZBUT0ysjmuiRHldDoYq+xE6kN1ibuaFi0LsFhasDFXDWNdoUwiaF808PJcupKmU5KuZRI+ABGMATp6RezH1TF8VAjoKQBXAhSEiqx4YknvNVBMTFGoZcKLJVYX3V8taJ+Tj8dpc7gLVEwAJ7iEQKQ74abXQKEq2VRe50MYp+iLZVBJu0vothhOV1mXPOJbphThdsbuq2oKeuH3RdDij6qwUi8zL/8AQuuI4K46aJ8kM3KccQCthpyio4Oean+Sr/cxj1PgpgOascxTLwNFjXrpyQuAXNPkiHEKTXBRL1rtEXzT9ndjLmzkcVY2qPNDb11ogJi6l+mA8K9oM7YFUSDkqDEVNjjxTcfW3L5FX00tcFUsfRBvaU0DgVTLT3zCunrJfkgydHXoBF+aJhf1UJmuCA9rIKo2mto7DhfhnRQzKckoSimnJRIK7ke8GjczboKeHqjHIeSMlamEu1EIorI1rclXTs5o9jRZbsmvyLnRm6xFOtdYs2MVnkWHYk5vFP6bHua5XslE7wXmVCfJRXTfR242nATvCsaD+K8pke4pvs/Wua4XK5Tr2L+FnrXa5XVLp0toq4OapSvS6sHt0Mo6hXioSAVFla2sCLHn15BrGNaiS4XJYxA4u7t734Jw+qyyzRlFQ3G87UplZ1rY3DHIpwrDnNF3Ek8k1bSkJgIwFEheZk7re6PQVpeAQRFSbA7kiLKbXBYoXsx0/RULN8VHtFGQKACVTYaSNuCxWlhsqM7rGtGp7NkLW6pk2US5YaYGrTlsOWybrTDA9SMl7KGS0WXRKn6M0iwaqTSpANcMjmolpCo25FcMmbHVKsSo7ZhNWZoh9NvBeh0uXn+CbL+PKOdp4yEYxxGqJfAGoR8guvSfgmrM2GR2Kk9oVEMqnUTZIUhLVMiZgFF1YEixGutolRr3HQpkzsRkqp8nTurxfVYuUdK7mtouxGfqDnGREqXspTONrQsme2y8J29ntqhQ+nUAN03VlXVgJTPWXTJVMB5DscIxLQXXSe0XbdeWUFcQ6y9CwCmklGhDeZSsuLt5F77mNKCjMzuQ5oqTAjfJ3gmFOBGAxvmiGC2d/VTpyO+NlFDhscYBcblMTMDkBkgpJj5dFts1+K1514QSw65D42sOoIVrKZp4FKi+yMpKsHJbGaG9NIysdJbTJVMNhll9fFLnp0073dcLHghamgOoXZ8NPmVwbhyyuGAtdkoAomanIbdAulsFLSqeGUS0+UEe0c1F5HBA9nLJ7jcuZyCdYXhoYLu7zufAdAmYseTK9Px9i8mWMa48iuaToT5K2GnkcLhtvHJPDYKbSFXPQJeWTV1r9ITw4fJxsApS4U77rk3dIFU+YJn6XElpi/1ORi+nwj4nEot8EbBoovrQOKGnxBoGengs/wBHGuNBJZsj9hFLGw94NsrTThKo8Tbewy8bAKEmNAcj4H/SH9VhU7f/AEa+mzb4Q19iU2sskJ2jOlgFU7HShXX9Mv2p/wBjn0ud+RxiEBIyXPVVI8G4UJdr5WO3TD2otqw5+YKtpNq2vIEkEkYJtvEZDxIV8Z5pJyxPbUPVIspJDxRM7gQmvsLHC4QdThR4Kqb4O+STnJqAPKJpcKA4IiKKzrFNobWRzQvK5sRvwxt9FifFgWI+5k3xI8mLstf5/CqJ5MlRJWj+fzohZ6sacVF2SXNtANc4oRrLqdVNfJdh9mGzPtM3ayD+nEQbcHP4DwWV+K2YntnR7A7ItZGJZo++7NocNBzsu5FNbICwTGKmVhhUNY6vlj1kmfAlNPYqMzSBkm8kYGpA8UO8s+IKaunpcDlnQthdwKnuDUImSNvMISazePFTuKnhj1SrwWMAOSup2hpHPqlctaR7ov1Kwue43c63hyTI4/IXf0P5p287ngte1O+HwSlj9wXsfEoabF3cB9VTfXxH7t7/AIRNPS5K8IczFxGoHOyGMcUYLnWAAuXOOQHEknIJKcRedXW6DM+iBxOYPFpCCL3G/nmNCAsnMq/Psf8AUcukyPjuSNYttnITuUUYeNDM7Jg/xBtveKWQVtYXB0tW8kfcia0DzJFj+Uqbnsvmb/JQlxRjBcWAHLn9Ss+XLT+v8lkdDhhbr8v8DqXF5XW3u60dcz4qEW2kTXFjjmPA+S87xrH6iY9nBHIAfvbrhfzsqsBwF/atM2/u7w3rAjLjclVTOTXknzLA+Jk9Ok2sDvcHqhnY7fWQeAz/AETSNlKYw0Rsta1t0fVJqvCoWkmIAE5Foz1/RLrpLt7utisfUY54UkJMXsLgk+Fgh21z3uztbkS4n9kBJgzAQXSOYP8AIZDibfugosegY7397duBbj4kZIl0uNetjX1Vf8Dmpkf92UN4W3Rqh9+dgJMjgDldw4oSo2lpgC5zQJQBZhJsXX1y5KdDtT2kZBN367zRkOVgUfxQl40L+a/+SmeBzgHk2vxNxdLXYz2brEkedwm3/HsndvzTvIAuAXBjfCyrnw6gBzaZHD7oLnDzWLHNeA/1Vz5DcPxtj7FrrO45Jo7Hnbpa+MOBFrhJKeugBLWMbHYWtkEllx5/aFosW3QvC1+0P58V/vk9LwPaGJsbWOkzAtnkuhp8RY7Qg3XlOGTRynMLrMHoWNcHBxvyRzVyIy4MGm0yW0dUYpQRoVumxhtszZUbcQ3AK48wOOhKpxZtPTJpxpo7/wD5VvxBYuGbTO+IrFT8qN+FCz/hbi6XVWH7p0XqFDgJI7yZRbNxakAofjRJVv0eR4Vs5NM8Nawi5AuV7/s9gzKWBkTR7ozPN3ElVYPhzGm4aBZOXJdQtmy3oyyQbQ492JDGN3nnnoAfqnb5ctQuJqabencbl1jqeal6q3M/j7HYJVPkKpA5x3pHFxPPQeA4IqaYNVcTCMz5Iimw4u7z8hyUadftnyPrXlmo2bzbnRV1IaE3jo8s8hwASvaaFjYnSE7u6C4noBomZcOTsdJbZ2GodqW9IAncxuZOfADNKKzE2szc8NHqfRcfXbTSSXEItna/HPTVAYZROmdd8hv6nhlc+Klrp7td1LwerLxY+FydXNtKDkwF3V37KqTGcu87P4Wi59ArKLC6dgzbvOJsN4k38hkjHY3TQC3cYdAGtA/WyZiwc7F5OqleEL2y1L7dnEWA/edkfn9AjaXZuVxu+7ifG388UypsdDvda944Ebu7+YFG0GMu7WzmWbmCR3jfUFVzjheSa+pyvwKY8FYLjMu5f7KlHRxN967ba3sMjz/nBU4lVzumNt6OIuu4gd4AcG5ceqGqcLbu/wB553+drnxvmUeNTrhi6yX7Dm1FPd3eja0AC5cDe+uV+H1VMmIwX94OsBbcbfMddNP1QEGz5H4hzuiI8JtwI/x69E/sRO8jB6nEWyHSVg4BoZbzAK3ieLTua0U8YaQLPL8zfoAc/EplDQgDmNM9Vc2maCHeR5dP51W9kozvbPNsTwiqlN5Hk2J7trNHkLBVxbKOOruWVrL1bss9BYj5hWCFmjmjp/pFo7uPOZtmo3uL37wOQsMhlxTeh2bYwZNPrmuw9kaMrKbacBdpaBdM52LZ5t9AiP8Ah2gZCyfltkLUu7p4Lm9IFbZ51DgvtVU9vuNYLm2pJNh+hXRYdsPCDmST1TLZjBjH2krveldcdGD3fqfNPd1eVlz0q48F0QtEMPwCJmQaEaMPYx1wFPDTqpVU3BUzkTxKmIqX36FGO0/aiyTR4Iuo3VJrAq8XTpynXkReZy9I50YOsXUBoWk74JB+ejYWw5YFZDHdwCJsUNKRtmi/ipzuyJUwqKl2RHRT3Wk2GkcxUTGSMkak3+aKpaQBo4nU+KsgorZAWCYUtLmvFwTdPlFt2kuDVHRfed5Dkj9z0VgCyy9fHjULSJKttkXFee/aFhNTVyRxxm0TQ5zyTYb+jbjjbP1XoBCg2nHBc1VeDYpS9nmOHfZ9a+9IRcgkgWOWlvmmB+z2A8ZD/wB7wL87AgLu3QqO4kVNfyPWVnC1GxYvfekJ6yPP6lL37DM94CzrkknO56k5leikqBPRJ7te2M2/pHB0+E1Efda5hbwDmnLoC0j53XRYG07u5LGGOGjmm7X9b6g9D804MbTwVLorcFra1zydtvwQnwu+lj4rncawaUFpiYDqScuGgsfFddTusrweea1YIfMsH56nhnn0L6iIkvYbE3sBkPRTOKHtL7pDQ0NzAs4l1zbrb6rtqiAE23cvkltRQN5ILyZYf8DJcX6OcfjDd7JhLTqQAbHlbiEWyWNwBHG/D1yRNRhjSQQ2x42yvxzU2YfYi2XTgtnq63po54Z1wCSMtY3yOY8lfGP1RHsJve98tDp6KLIbH3SqF1M+xTxlsbBr6rZaFJsJOmQ6qMtM42AIA4nj5JvyrWxPbzoHkPC+ZVMtEXEAm7dSjYMIF95zt4o8QtboEm7bXgOUk+AQtyAAyAsq3tRbwElxXG44T3iL8lBU7fJVL0uBtG4Mb1KGD94rl37R9o7LRNKetsLnJW4cDtru4SEXfanrlsdXWi5J5sbjbq5KqraofdC9N5Yn2RrFTOt7RYuAdtJLfRYl/qoC/T0eg7ythls4HqtSRKhzSEbFo6OSSwUGMyvzQVFNvgN4jXwTVwUrTb5Gb0UhgVkbVgC2sU6O2TCwrAclopgIvq60NkaziQT6IyFyQ7Rxf1InDXvD9CmlFLfVRYc1fNU1/T+w+4XYmg0qqQK+yg9qstcCpYGVBzET2a0WqN4/spV/QMGKTWqbgttCxRpmujTGjlZTstWU26J8TvhiaZhCElaDmiHu4eipe1BknXAUMofEsZEr2hVvdmldsrkPufgxgCi9t1F0gGuSSYrtdTQ5GQOPJpB+a5VtaOa5HoaOSrlkHgvOsR+0S5PZjLgAkNZtJXzjdiaWg8bG6JJtaRjXtnq1Ti0UYzeB5pFWbZwt0ddeewbMVL+/UTCJvEuOfkOKZsZR04/psNQ/45NB4NXPF9sKX/A5l2inmygYc/vHIBJ6nCAXb9TOC7kM0NU4pK/K+6OTcv0QgpnO5+aKJiPC2G915HEOJQxZRMueZQ9TiMkmpsFTBhw4n0TCGg6WHMrXkbOUoXshJ1uURHTK9zLcb+Ay9VU6s3bA2Gfml7C0Wex/hWKk4gfxnyWLdmHrbgoOCsKrK9RnmIKwmDMu8kyJVNMyzAFIpFMNFllpQDlMId7NN3WiVoraw4UY6AQ0ng4H6fVXUr7gEaK2tpQ8WIuuZrMXMGQbvZ7rRpnfj81C9xldP2UL8o0js43LbknwWtL8jra5887Jq56vVqp2Ic6eiJVbnKL5FQ6ZIqhsotutXQz6oDUpbWYy0ZApTuUGpbHDpwFEVHJcLiu2kEN9+RoPLV35RmuZq/tLcTanhdIfifdov0bqfkuirp8I6pS8s9hkmFxn1QNZjMUYJc4Cw1vl6ryRtRi9Ubl3Yg8u4PTUpjT7CvkzqKl8nQXsn0qoWkkdLiH2hUzLjf3zoAzPPqdEBVfaNGQCyGUjgSLAniLovDtiaaPSO/jmnPsNPC3vdmwDi7dFvVZ8La5C70mea1lZX1xsXOYy+TIwdOpGqMw/YEnN4cf8svquxn2romaTNd/gC4eoFlzGN7dSvu2mb2bfjcLvPgNAPXyR9kyuWcnT8IYnZ+npm70jo4x1G84+A4rn8R2iz3YAQPiNr+IA087pV2Uszt57i8nUklx/ZMabBiMyLDm42H6pVUvQ2YfsXl8rzd13HqSVbHTOOoJ/QeKeRUTWjmemnnewPoqnmwvdrQOJ7x8c8h6JboYpAYhkO6QCbZiw9dEU3cH4udtPXRDua957rXPHxO08ibC3gqTSuHvPsLgkNFgOd3H9gsbC0Hvq7D7sY4EkErZeDnZ7+rzus+f0uhoZoh/bb2jubR2jvznIeqvdRyuzJEY5k77v/kfNcYbkdcd54aOTch+Y/wCkPDVxXtFG6V3Nov6vKk2iiB729M78RuPTQIqSpc0ZbsY5cfQLt/RgK6GpJyjYOhcsQE2Id43kd+YD5LFnYzdntRVblX2yzfK9ho8oeQOuApOCX0U9hY+SODwp39BmFaBstlyjdBo3ZMlauoEqJeuOJyFcZtDRgSiU87HkOq6mWoC5bbDffA8RAl5Fm2F7O4FSdT+WteR2J6Y1wmoa23Xj+iPnrwOIXmGFYTixsP6YHN5IPoLrqaTZOocP69T5Rtt83X/RHMZ+3t0E/j3tsY1ONsb94eq5+u2vjBsHX6NzKeRbHUrc3AyHm9xPy0QtdXUVP3QGA/C1tz6ALV0debo35p8StnHV+08zgeygmk8GmySGmxGpOd4Gnh7p9Su1n2ujHuRE9TYD5XS6o2refgZ4ZlEsWGPHIW7r1oW4Z9nzQbvNzxJ/ddZh+z1PDawbfnquTk2gmJ7tz/kbD0CGkqpn+9IT+FuQR/JIPxs9Bnr6eId57R4kfoLpbUbZxN/tsMnU91vz1XIxUbidM/U/UohuDnV5sOuSF5voJYV7L8U2yqJButIjH/TGf5jmkPsckpu4uJ5uO8fG5/ddBFh0Y0aXHnp8zmjC5jBmWs8NT5nNKeVsYsaXgRwYAQLkgD8X8H1RMGHtb93fy1Gl/PL0CJdW7x/pxuefidp6uUXiR3vyBg+FmZ/Mch6INsPtRd2rY2gutGPU+p+llUypLzeONz87bzshbmC7UeqqNTAw5XkfoLXlcD1PD1W3Q1EvAQt/Gd5x/wDGz6lZs42+ORzu9I0dGAvP5jkPRTY+MGzR2jhyvIR5jus9QpRYXG333OlPJxs3yjbl6o1shaLNYGDroPAaBY6N0ATRVTz92NnN53j+UHd+ZVb6OEf3XOndyd7vkxth8ip4piEcY3pHjxJIvfxNz5JNFiEkxtBGbfGRuNt0vmfktmarwC2l5H8VSQAGtEYHOyXYlisLM5JA48if0arqfZ90n92V55tYbD5Zn1Tuj2epY9IwTzIufNPjBP8AuYm830edV+150jY703R+5S4VlRJ753GnjmAV3GObFkudLAQ4E3LHaj/E8vFc/Ph0zAN+KRoF8y0lvronzMz4RFfUUn+QtbQQW7z8+Oq2rTC34vl/tYj7/wCBf6l/+Z70GqQUSttVJoVG7JT31SwK9rQgaRpsSlaMrlIAKYKB4kzdlI3zyCl2B4u9FZdZdYsE+ze4gIG8r+KsDByWlIJixpeEZs2AtPeALlRkkDRcritqtpcjHGc9Ml1NSts2ZdPSLNqdqWtBY03PRcFLWucch5n9lfFROebnimMOGNGpuoMuTufJfEKVpCMMc7mfDIfJEQYa88LLoY4ANG+ZUpKho1PkP9JLYzQoZhAGbj5f6Ct9laNB9Ai31N/db6qiRpPvOsOmSxhJEvaN0ZuDRyGRU5a7eaAxhdbi7Iful3axj3QXnoL380TTwzyaARN/FmfRYdwVyGQ+8+w/DkPVDNrImmze+78I3z6/7TQ4TGM5pDIeROXoFdF2bP7TGt6nJdwcAxR1EmjBG3m83P5Rkskw2NucrzIeRNm/kGqLfiAsd7PwO6AkNZibW/22vf8A4NL/AP2tZFM1XgGrS8h89eGjciaGW0OTQPLUqftoA78nXKwHmdFwtfjFQ4i0ZZwFwS7O+lxYFD0tQ4O35LPdkRcb27nmBfJptfOxTp6d/wC7gmvqpR3zMS4QRPkPNosPORw/S6Ihwasnzc8QNPBgu/8AO6/yAXK0+1E7cmvfbO13DncG27bIZaWTik25qG5Gzhc+80ONvui7d3rc/JPjFinzyTV1jHcGyELHklu+5rQd593OceZcbm3RM4aBo4AdP2QFDtiyR13Mzta7TckZX7hz48LlOaeZkjd+NwcNMuB4g9VlzzwbOXu9mmxW0yWrhSIN8wsA5A/zRBo3ZoeiNgebt/FkeR6oKZ7WNL5HBrRqTw80im20a2zoow9tn7j5HiOM7g7wbkXOd42unYpewKpI7c0Uf/5s/K39lteZVP2h1AcQH05GVi2OQjMX1c4H5LFXwI7kZhe30zO7IBKPQ+q7jCdpIZgDZzTyIv8ANYsUUZK8HoXjlj2OpadD8ir2OCxYqkyVrRIKYWliIEksWLFxxtRkkAWLFhqOW2ixe/cbdct7JfNYsXm57bo9HFKS4JABupUzVn7o8ysWJCHFT94+842QklcxmQBJ8PqVixFK2C2SjfNJm0NYOepVnsLBnK5zz1vb0WlixvnQSRN9cGN/psH6KhuKFrd6R+udgD6LFi5SmDT0KqvaxouGNufDP1KSyY7PIcgI2/ESHHyCxYq5xSlsXLdPTDIa+ED+pGZz+Mm3lyXebOSRTQBzYwzhu6gELFibNufAHW4px1KXtHB4vRPBlMmUhksTe/8ATOgFtB016JYaNwDrDJoBJuNCbAraxdXk8m0QharC4LFiAQ/JG/HRdts++RlZTgHN8YM4uLHuk3PM+6trEzH5Dnyj0c07Tq0LDA34R6LFip0ivZ57tnU9pUujcLx08XaCPRr3kautwF9Oi84qqp0jy95LnE3JWLFlCX5KrFYsWITD/9k=" },
+            { id: 2, name: "Hambúrguer", description: "Pão, carne, mussarela e presunto.", price: 9.00, category: "hamburgueres", image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 3, name: "X-Burguer", description: "Pão, carne, mussarela, presunto, salada e creme cheese.", price: 10.00, category: "hamburgueres", image: "https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 4, name: "X-Salada", description: "Pão, carne, ovo, mussarela, presunto, salada e creme cheese.", price: 11.00, category: "hamburgueres", image: "https://images.unsplash.com/photo-1565299507177-b0ac66763828?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 5, name: "X-Bacon", description: "Pão, carne, bacon, mussarela, presunto, salada, creme cheese e cheddar.", price: 12.00, category: "hamburgueres", image: "https://plus.unsplash.com/premium_photo-1675283476222-6a1a01d6a0ba?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDR8fHxlbnwwfHx8fHw%3D" },
+            { id: 6, name: "X-BigBacon", description: "Pão, carne, bacon, ovo, presunto, mussarela, salada, creme cheese e cheddar.", price: 13.00, category: "hamburgueres", image: "https://images.unsplash.com/photo-1598182198871-d3f4ab4fd181?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" },
+            { id: 7, name: "X-Calabresa", description: "Pão, carne, calabresa, mussarela, presunto, salada e creme cheese.", price: 12.00, category: "hamburgueres", image: "https://images.unsplash.com/photo-1550317138-10000687a72b?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fGhhbWIlQzMlQkFyZ3VlcnxlbnwwfHwwfHx8MA%3D%3D" },
+            { id: 8, name: "X-Calabresa Egg", description: "Pão, carne, calabresa, ovo, mussarela, presunto, salada, creme cheese e cheddar.", price: 13.00, category: "hamburgueres", image: "https://images.unsplash.com/photo-1724352476668-6cbd99da2d6b?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDU3fHx8ZW58MHx8fHx8" },
+            { id: 9, name: "X-Frango", description: "Pão, carne, frango, mussarela, presunto, salada e creme cheese.", price: 12.00, category: "hamburgueres", image: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8aGFtYiVDMyVCQXJndWVyJTIwZnJhbmdvfGVufDB8fDB8fHww" },
+            { id: 10, name: "X-Frango Egg", description: "Pão, carne, frango, ovo, mussarela, presunto, salada, creme cheese e cheddar.", price: 13.00, category: "hamburgueres", image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 11, name: "X-FranBacon", description: "Pão, carne, frango, bacon, mussarela, presunto, salada, creme cheese e cheddar.", price: 14.00, category: "hamburgueres", image: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 12, name: "X-Nordestino", description: "Pão, carne, carne seca, mussarela, presunto, salada, creme cheese e cheddar.", price: 16.00, category: "hamburgueres", image: "https://images.unsplash.com/photo-1553979459-d2229ba7433b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 13, name: "X-Tudo", description: "Pão, carne, bacon, calabresa, frango, ovo, mussarela, presunto, salada, creme cheese e cheddar.", price: 16.00, category: "hamburgueres", image: "https://images.unsplash.com/photo-1607013251379-e6eecfffe234?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 14, name: "X-Apimentado", description: "Pão, carne, bacon, mussarela, presunto, molho apimentado, salada, creme cheese e cheddar.", price: 16.00, category: "hamburgueres", image: "https://images.unsplash.com/photo-1629680871149-434f75071693?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fGhhbmJ1cmd1ZXIlMjBkZSUyMCUyMGFwaW1lbnRhZG98ZW58MHx8MHx8fDA%3D" },
+            
+            // HAMBÚRGUERES ESPECIAIS
+            { id: 15, name: "X-Tudo Apimentado", description: "Pão, carne, bacon, calabresa, frango, ovo, mussarela, presunto, salada, molho apimentado, creme cheese e cheddar.", price: 17.00, category: "especiais", image: "https://images.unsplash.com/photo-1607013251379-e6eecfffe234?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 16, name: "X-Nordestino Apimentado", description: "Pão, carne, carne seca, mussarela, presunto, salada, molho apimentado, creme cheese e cheddar.", price: 17.00, category: "especiais", image: "https://images.unsplash.com/photo-1553979459-d2229ba7433b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 17, name: "Moda da Casa", description: "Pão GG, carne, bacon, frango, calabresa, ovo, mussarela, presunto, salada, cheddar e creme cheese.", price: 20.00, category: "especiais", image: "https://images.unsplash.com/photo-1565299507177-b0ac66763828?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 18, name: "X-Renatão", description: "Pão GG, 2 carnes, 2 ovos, bacon, frango, calabresa, 2 presunto, 2 mussarela, salada creme cheese e cheddar.", price: 25.00, category: "especiais", image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            
+            // PASTÉIS
+            { id: 19, name: "Pastel de Frango", description: "Pastel crocante recheado com frango temperado", price: 8.00, category: "pasteis", image: "https://media.istockphoto.com/id/1475705893/pt/foto/chicken-fried-pastry-brazilian-street-food-pastel.jpg?s=612x612&w=0&k=20&c=5uyhKdghy2eB0RwHeTOAbSb3b_a_7QRm88YStnwXl4M=" },
+            { id: 20, name: "Pastel de Queijo", description: "Pastel crocante recheado com queijo derretido", price: 8.00, category: "pasteis", image: "https://media.istockphoto.com/id/1297820183/pt/foto/cheese-pastry-typical-brazilian-savory-stuffed-with-cheese.jpg?s=612x612&w=0&k=20&c=4ELgK_d6KJGomHEam_Zl8gR83-ncjzSdtXA1ArVvM6U=" },
+            { id: 21, name: "Pastel de Calabresa", description: "Pastel crocante recheado com calabresa", price: 8.00, category: "pasteis", image: "https://media.istockphoto.com/id/1501195934/pt/foto/fair-pastel-brazilian-typical-cuisine.jpg?s=612x612&w=0&k=20&c=OgIZdajgAo1hGe0XhUT2oVb2rq0dKQY21INhmFuo8yg=" },
+            { id: 22, name: "Pastel Misto", description: "Pastel crocante recheado com frango e queijo", price: 8.00, category: "pasteis", image: "https://media.istockphoto.com/id/1463848826/pt/foto/brazilian-pastry-typical-fried-salty-stuffed-with-ground-beef-sauce-and-pepper-typical.jpg?s=612x612&w=0&k=20&c=0oVZeNedjWINGJxwrA0aG5D2Vs3l5VjsXmVFBSLefIM=" },
+            { id: 23, name: "Pastel Frango/Queijo", description: "Pastel com recheio de frango e queijo", price: 9.00, category: "pasteis", image: "https://media.istockphoto.com/id/2181599388/pt/foto/pastel-golden-crispy-fried-dough.jpg?s=612x612&w=0&k=20&c=_eRMwUOwzwKH9ppt16wsi85iX3x3xtENLsJy-qG87Yg=" },
+            { id: 24, name: "Pastel Calabresa/Queijo", description: "Pastel com recheio de calabresa e queijo", price: 9.00, category: "pasteis", image: "https://media.istockphoto.com/id/1024259516/pt/foto/pastel-brazilian-snack.jpg?s=612x612&w=0&k=20&c=YP6sWP54OlzNaGdfoakEwMkknn2yBwLHjivtoRxSL6o=" },
+            { id: 25, name: "Pastel Frango/Catupiry", description: "Pastel com recheio de frango e catupiry", price: 9.00, category: "pasteis", image: "https://media.istockphoto.com/id/2023332253/pt/foto/pastel-crocante-de-feira-brazilian-food-in-aerial-top-view.jpg?s=612x612&w=0&k=20&c=pdugGaq-Xxj4s6qXEGih7yIDtqc1vjPKHMW8psB_Hhw=" },
+            { id: 26, name: "Pastel FranBacon", description: "Pastel com recheio de frango e bacon", price: 9.00, category: "pasteis", image: "https://media.istockphoto.com/id/1367221148/pt/foto/pastels-and-glass-of-beer.jpg?s=612x612&w=0&k=20&c=nVuFqmNoSB3o5HJJNECOEAnkoFjpVa1hbV6r_uczBEI=" },
+            { id: 27, name: "Pastel Frango/Milho", description: "Pastel com recheio de frango e milho", price: 9.00, category: "pasteis", image: "https://media.istockphoto.com/id/1463848826/pt/foto/brazilian-pastry-typical-fried-salty-stuffed-with-ground-beef-sauce-and-pepper-typical.jpg?s=612x612&w=0&k=20&c=0oVZeNedjWINGJxwrA0aG5D2Vs3l5VjsXmVFBSLefIM=" },
+            { id: 28, name: "Pastel Pizza", description: "Pastel com sabor de pizza", price: 9.00, category: "pasteis", image: "https://media.istockphoto.com/id/1213582606/pt/foto/traditional-pastry-called-pastel-in-portuguese.jpg?s=612x612&w=0&k=20&c=9_1txGU_eqSSYXMJsz86QFZb8O8-jmtkJaeoXklfmRU=" },
+            { id: 29, name: "Pastel Carne de Sol", description: "Pastel com recheio de carne de sol", price: 9.00, category: "pasteis", image: "https://media.istockphoto.com/id/2157280209/pt/foto/indian-sweet-item-popularly-known-as-karanji-or-gujiya-is-served-on-bowl.jpg?s=612x612&w=0&k=20&c=61YPKdvN42kZXUlDXFaD-tfJ5FBD524fnbbOq69FT6I=" },
+            { id: 30, name: "Pastel Carne de Sol/Queijo", description: "Pastel com recheio de carne de sol e queijo", price: 9.00, category: "pasteis", image: "https://media.istockphoto.com/id/1485791157/pt/foto/pocket-pizza.jpg?s=612x612&w=0&k=20&c=fOTllKhAlitHvN8qfiSr-JNBpKePvFnn1dCmkkVRQ88=" },
+            
+            // PÃO ÁRABE
+            { id: 31, name: "Pão Árabe Opção 01", description: "Frango, calabresa, mussarela, catupiry e salada.", price: 16.00, category: "paoarabe", image: "https://media.istockphoto.com/id/1222451272/pt/foto/kuboos-or-khubz-fresh-pita-bread-togeather-in-a-table.jpg?s=612x612&w=0&k=20&c=8hGjKzQvWuh6DQLpVSqto8yhN2czCl3Gw6w-lK5bvHA=" },
+            { id: 32, name: "Pão Árabe Opção 02", description: "Carne de sol, mussarela, presunto, catupiry e salada.", price: 18.00, category: "paoarabe", image: "https://media.istockphoto.com/id/1222451272/pt/foto/kuboos-or-khubz-fresh-pita-bread-togeather-in-a-table.jpg?s=612x612&w=0&k=20&c=8hGjKzQvWuh6DQLpVSqto8yhN2czCl3Gw6w-lK5bvHA=" },
+            { id: 33, name: "Pão Árabe Opção 03", description: "2 pães, carne de sol, frango, calabresa, mussarela, presunto, catupiry e salada.", price: 26.00, category: "paoarabe", image: "https://media.istockphoto.com/id/1222451272/pt/foto/kuboos-or-khubz-fresh-pita-bread-togeather-in-a-table.jpg?s=612x612&w=0&k=20&c=8hGjKzQvWuh6DQLpVSqto8yhN2czCl3Gw6w-lK5bvHA=" },
+            
+            // SALGADOS
+            { id: 34, name: "Coxinha de Frango", description: "Coxinha de frango cremoso", price: 7.00, category: "salgados", image: "https://img.freepik.com/fotos-premium/coxinha-frita-tradicional-em-uma-mesa-de-madeira-em-foco-seletivo-lanche-brasileiro_425154-9800.jpg" },
+            { id: 35, name: "Coxinha de Carne de Sol", description: "Coxinha recheada com carne de sol", price: 7.00, category: "salgados", image: "https://img.freepik.com/fotos-premium/coxinha-frita-tradicional-em-uma-mesa-de-madeira-em-foco-seletivo-lanche-brasileiro_425154-9800.jpg" },
+            { id: 36, name: "Risole", description: "Risole crocante com recheio especial", price: 7.00, category: "salgados", image: "https://t4.ftcdn.net/jpg/15/82/68/15/360_F_1582681538_NJ9upigZl91BDAlrcD9zZVcO0D3b2hIW.jpg" },
+            
+            // BATATA FRITA
+            { id: 37, name: "Batata Frita Pequena", description: "Porção pequena de batata frita crocante", price: 13.00, category: "batata", image: "https://media.istockphoto.com/id/157510962/pt/foto/batata-frita-no-prato.webp?a=1&b=1&s=612x612&w=0&k=20&c=cvNuQhjYOfK_Etm5dcKDqxg8Tlc2axV1tcpUVYcq4LY=" },
+            { id: 38, name: "Batata Frita Grande", description: "Porção grande de batata frita crocante", price: 17.00, category: "batata", image: "https://media.istockphoto.com/id/157510962/pt/foto/batata-frita-no-prato.webp?a=1&b=1&s=612x612&w=0&k=20&c=cvNuQhjYOfK_Etm5dcKDqxg8Tlc2axV1tcpUVYcq4LY=" },
+            { id: 39, name: "Batata Frita Completa", description: "Batata frita com bacon, cheddar e molho especial", price: 25.00, category: "batata", image: "https://media.istockphoto.com/id/157510962/pt/foto/batata-frita-no-prato.webp?a=1&b=1&s=612x612&w=0&k=20&c=cvNuQhjYOfK_Etm5dcKDqxg8Tlc2axV1tcpUVYcq4LY=" },
+            { id: 40, name: "Acompanhamento: Bacon", description: "Porção de bacon crocante", price: 3.00, category: "batata", image: "https://images.unsplash.com/photo-1694983361629-0363ab0d1b49?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YmFjb258ZW58MHx8MHx8fDA%3D" },
+            { id: 41, name: "Acompanhamento: Calabresa", description: "Porção de calabresa fatiada", price: 3.00, category: "batata", image: "https://img.freepik.com/fotos-gratis/delicioso-chorizo-cortado-em-um-prato_23-2148974655.jpg?semt=ais_hybrid&w=740&q=80" },
+            { id: 42, name: "Acompanhamento: Cheddar", description: "Porção de cheddar cremoso", price: 3.00, category: "batata", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSY_q1nyI43vBGuqFrvBmMfreLUcK1dUoI9VJ-16YLjaw&s" },
+            { id: 43, name: "Acompanhamento: Catupiry", description: "Porção de catupiry cremoso", price: 3.00, category: "batata", image: "https://mesaesabor.com.br/wp-content/uploads/2022/02/58-Receita-de-Catupiry-Caseiro.jpg" },
+            
+            // SUCOS (sem leite)
+            { id: 44, name: "Suco de Maracujá (sem leite)", description: "Suco natural de maracujá", price: 6.00, category: "sucos", image: "https://media.istockphoto.com/id/666898298/pt/foto/passion-fruit-and-juice.jpg?s=612x612&w=0&k=20&c=JeMaOuyU-EMjS2wnk5-rMCRYtXKMvJUnjOdcFRkal3o=" },
+            { id: 45, name: "Suco de Abacaxi (sem leite)", description: "Suco natural de abacaxi", price: 6.00, category: "sucos", image: "https://media.istockphoto.com/id/1321455916/pt/foto/ripe-pineapple-fruit-and-pineapple-juice-on-a-natural-wooden-background-summer-close-up.jpg?s=612x612&w=0&k=20&c=AUzC1oTuKNvv-5DSOXvesWbiIQHD_4G504woqyfw8d4=" },
+            { id: 46, name: "Suco de Acerola (sem leite)", description: "Suco natural de acerola", price: 6.00, category: "sucos", image: "https://media.istockphoto.com/id/1341250551/pt/foto/acerola-cherry-fruits-and-juice.jpg?s=612x612&w=0&k=20&c=F4QMDWEOMGtB76gLnw8ERMZpB053x8AFX5wi7ZUdQE8=" },
+            { id: 47, name: "Suco de Graviola (sem leite)", description: "Suco natural de graviola", price: 6.00, category: "sucos", image: "https://www.receiteria.com.br/wp-content/uploads/suco-de-graviola.png" },
+            { id: 48, name: "Suco de Caju (sem leite)", description: "Suco natural de caju", price: 6.00, category: "sucos", image: "https://media.istockphoto.com/id/862321280/pt/foto/brazilian-cashew-juice.jpg?s=612x612&w=0&k=20&c=HfhYk9BrJIPY_CHHyzGugXQWEPAqu0uTyfUF4XaS9fU=" },
+            { id: 49, name: "Suco de Cajá (sem leite)", description: "Suco natural de cajá", price: 6.00, category: "sucos", image: "https://images.tcdn.com.br/img/img_prod/763396/90_polpa_de_caja_555_1_e7ed7718e50888913f719971fa22f59a.jpg" },
+            { id: 50, name: "Suco de Goiaba (sem leite)", description: "Suco natural de goiaba", price: 6.00, category: "sucos", image: "https://images.unsplash.com/photo-1573514211048-0ab3094b744f?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" },
+            { id: 51, name: "Suco de Morango (sem leite)", description: "Suco natural de morango", price: 6.00, category: "sucos", image: "https://plus.unsplash.com/premium_photo-1726765809820-80c09e800f3b?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" },
+            { id: 52, name: "Suco de Manga (sem leite)", description: "Suco natural de manga", price: 6.00, category: "sucos", image: "https://images.unsplash.com/photo-1680588194311-6eb00e9c1e25?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDQxfHx8ZW58MHx8fHx8" },
+            
+            // SUCOS (com leite)
+            { id: 53, name: "Suco de Maracujá (com leite)", description: "Vitamina de maracujá com leite", price: 7.00, category: "sucos", image: "https://media.istockphoto.com/id/666898298/pt/foto/passion-fruit-and-juice.jpg?s=612x612&w=0&k=20&c=JeMaOuyU-EMjS2wnk5-rMCRYtXKMvJUnjOdcFRkal3o=" },
+            { id: 54, name: "Suco de Abacaxi (com leite)", description: "Vitamina de abacaxi com leite", price: 7.00, category: "sucos", image: "https://media.istockphoto.com/id/1321455916/pt/foto/ripe-pineapple-fruit-and-pineapple-juice-on-a-natural-wooden-background-summer-close-up.jpg?s=612x612&w=0&k=20&c=AUzC1oTuKNvv-5DSOXvesWbiIQHD_4G504woqyfw8d4=" },
+            { id: 55, name: "Suco de Acerola (com leite)", description: "Vitamina de acerola com leite", price: 7.00, category: "sucos", image: "https://media.istockphoto.com/id/1341250551/pt/foto/acerola-cherry-fruits-and-juice.jpg?s=612x612&w=0&k=20&c=F4QMDWEOMGtB76gLnw8ERMZpB053x8AFX5wi7ZUdQE8=" },
+            { id: 56, name: "Suco de Graviola (com leite)", description: "Vitamina de graviola com leite", price: 7.00, category: "sucos", image: "https://www.receiteria.com.br/wp-content/uploads/suco-de-graviola.png" },
+            { id: 57, name: "Suco de Caju (com leite)", description: "Vitamina de caju com leite", price: 7.00, category: "sucos", image: "https://media.istockphoto.com/id/862321280/pt/foto/brazilian-cashew-juice.jpg?s=612x612&w=0&k=20&c=HfhYk9BrJIPY_CHHyzGugXQWEPAqu0uTyfUF4XaS9fU=" },
+            { id: 58, name: "Suco de Cajá (com leite)", description: "Vitamina de cajá com leite", price: 7.00, category: "sucos", image: "https://images.tcdn.com.br/img/img_prod/763396/90_polpa_de_caja_555_1_e7ed7718e50888913f719971fa22f59a.jpg" },
+            { id: 59, name: "Suco de Goiaba (com leite)", description: "Vitamina de goiaba com leite", price: 7.00, category: "sucos", image: "https://images.unsplash.com/photo-1573514211048-0ab3094b744f?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" },
+            { id: 60, name: "Suco de Morango (com leite)", description: "Vitamina de morango com leite", price: 7.00, category: "sucos", image: "https://plus.unsplash.com/premium_photo-1726765809820-80c09e800f3b?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" },
+            { id: 61, name: "Suco de Manga (com leite)", description: "Vitamina de manga com leite", price: 7.00, category: "sucos", image: "https://images.unsplash.com/photo-1680588194311-6eb00e9c1e25?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDQxfHx8ZW58MHx8fHx8" },
+            
+            // REFRIGERANTES
+            { id: 62, name: "Coca-Cola Lata", description: "Coca-Cola em lata 350ml", price: 5.00, category: "refrigerantes", image: "data:image/jpeg;base64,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" },
+            { id: 63, name: "Coca-Cola Zero Lata", description: "Coca-Cola Zero em lata 350ml", price: 5.00, category: "refrigerantes", image: "https://images.unsplash.com/photo-1554866585-cd94860890b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 64, name: "Guaraná Lata", description: "Guaraná em lata 350ml", price: 5.00, category: "refrigerantes", image: "https://img.cdndsgni.com/preview/10699390.jpg" },
+            { id: 65, name: "Fanta Lata", description: "Fanta em lata 350ml", price: 5.00, category: "refrigerantes", image: "https://images.unsplash.com/photo-1624517452488-04869289c4ca?q=80&w=1103&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" },
+            { id: 66, name: "Cajuína 1 Litro", description: "Cajuína 1 litro", price: 10.00, category: "refrigerantes", image: "data:image/jpeg;base64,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" },
+            { id: 67, name: "Coca-Cola 1 Litro", description: "Coca-Cola 1 litro", price: 10.00, category: "refrigerantes", image: "https://images.unsplash.com/photo-1554866585-cd94860890b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 68, name: "Coca-Cola 1 Litro (Zero)", description: "Coca-Cola Zero 1 litro", price: 10.00, category: "refrigerantes", image: "https://images.unsplash.com/photo-1554866585-cd94860890b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 69, name: "Fanta 1 Litro", description: "Fanta 1 litro", price: 10.00, category: "refrigerantes", image: "https://images.unsplash.com/photo-1632818924360-68d4994cfdb2?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8ZmFudGF8ZW58MHx8MHx8fDA%3D" },
+            { id: 70, name: "Coca-Cola 2 Litros", description: "Coca-Cola 2 litros", price: 15.00, category: "refrigerantes", image: "https://images.unsplash.com/photo-1554866585-cd94860890b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 71, name: "Cajuína 2 Litros", description: "Cajuína 2 litros", price: 15.00, category: "refrigerantes", image: "https://plus.unsplash.com/premium_photo-1681487652640-9257693221d5?q=80&w=1160&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" },
+            { id: 72, name: "Fanta 2 Litros", description: "Fanta 2 litros", price: 15.00, category: "refrigerantes", image: "https://images.unsplash.com/photo-1632818924360-68d4994cfdb2?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8ZmFudGF8ZW58MHx8MHx8fDA%3D" },
+            
+            // ÁGUA
+            { id: 73, name: "Água Mineral Sem Gás", description: "Água mineral sem gás 500ml", price: 3.00, category: "agua", image: "https://images.unsplash.com/photo-1523362628745-0c100150b504?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 74, name: "Água Mineral Com Gás", description: "Água mineral com gás 500ml", price: 4.00, category: "agua", image: "https://images.unsplash.com/photo-1523362628745-0c100150b504?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" }
+        ];
+
+        // Estado do carrinho
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let currentCategory = 'hamburgueres';
+        let pendingOrderData = null;
+
+        // Elementos DOM
+        const menuGrid = document.getElementById('menuGrid');
+        const cartCount = document.getElementById('cartCount');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        const cartToggle = document.getElementById('cartToggle');
+        const cartSidebar = document.getElementById('cartSidebar');
+        const cartOverlay = document.getElementById('cartOverlay');
+        const closeCart = document.getElementById('closeCart');
+        const whatsappCheckout = document.getElementById('whatsappCheckout');
+        const checkoutModal = document.getElementById('checkoutModal');
+        const closeCheckout = document.getElementById('closeCheckout');
+        const sendWhatsApp = document.getElementById('sendWhatsApp');
+        const emptyCartMessage = document.getElementById('emptyCartMessage');
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const customerForm = document.getElementById('customerForm');
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        const navOverlay = document.getElementById('navOverlay');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        // Elementos PIX
+        const pixModal = document.getElementById('pixModal');
+        const pixKeyValue = document.getElementById('pixKeyValue');
+        const copyPixBtnDesktop = document.getElementById('copyPixBtnDesktop');
+        const copyPixBtnMobile = document.getElementById('copyPixBtnMobile');
+        const confirmPixBtn = document.getElementById('confirmPixBtn');
+        const backToCheckoutBtn = document.getElementById('backToCheckoutBtn');
+        
+        // Elementos Localização
+        const locationPhoto = document.getElementById('locationPhoto');
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('DOM Carregado - Inicializando...');
+            renderMenuItems();
+            updateCartDisplay();
+            
+            // Event Listeners
+            cartToggle.addEventListener('click', toggleCart);
+            closeCart.addEventListener('click', toggleCart);
+            cartOverlay.addEventListener('click', toggleCart);
+            
+            // CORREÇÃO: Event listener corrigido para o botão de checkout
+            whatsappCheckout.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                console.log('Botão de checkout clicado');
+                openCheckoutModal();
+            });
+            
+            closeCheckout.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                closeCheckoutModal();
+            });
+            
+            sendWhatsApp.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                sendOrderViaWhatsApp();
+            });
+            
+            // Event Listeners para o PIX - AMBOS OS BOTÕES
+            copyPixBtnDesktop.addEventListener('click', copyPixKey);
+            copyPixBtnMobile.addEventListener('click', copyPixKey);
+            confirmPixBtn.addEventListener('click', sendPixOrderViaWhatsApp);
+            backToCheckoutBtn.addEventListener('click', () => {
+                pixModal.classList.remove('active');
+                checkoutModal.classList.add('active');
+            });
+            
+            // Event Listener para a foto da localização
+            locationPhoto.addEventListener('click', openLocationMap);
+            
+            // Filtros de categoria
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    currentCategory = button.dataset.category;
+                    renderMenuItems();
+                });
+            });
+            
+            // Menu mobile toggle
+            menuToggle.addEventListener('click', toggleMobileMenu);
+            navOverlay.addEventListener('click', toggleMobileMenu);
+            
+            // Fechar menu ao clicar em um link
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href');
+                    
+                    if (window.innerWidth <= 768) {
+                        toggleMobileMenu();
+                    }
+                    
+                    // Atualizar link ativo
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                    
+                    // Scroll suave para a seção
+                    if (targetId && targetId !== '#') {
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+            
+            // Fechar menu ao redimensionar para desktop
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 768) {
+                    navMenu.classList.remove('active');
+                    navOverlay.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Event listener para fechar modais ao clicar no overlay
+            checkoutModal.addEventListener('click', function(e) {
+                if (e.target === checkoutModal) {
+                    closeCheckoutModal();
+                }
+            });
+            
+            pixModal.addEventListener('click', function(e) {
+                if (e.target === pixModal) {
+                    pixModal.classList.remove('active');
+                    setTimeout(() => {
+                        checkoutModal.classList.add('active');
+                    }, 300);
+                }
+            });
+            
+            console.log('Inicialização completa');
+        });
+
+        // Função para abrir a localização no Google Maps
+        function openLocationMap() {
+            const address = "Rua Carlos Cornélio, Centro";
+            const encodedAddress = encodeURIComponent(address);
+            const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodedAddress}`;
+            
+            window.open(googleMapsUrl, '_blank');
+        }
+
+        // Alternar menu mobile
+        function toggleMobileMenu() {
+            const isActive = navMenu.classList.contains('active');
+            navMenu.classList.toggle('active');
+            navOverlay.classList.toggle('active');
+            document.body.style.overflow = isActive ? 'auto' : 'hidden';
+            
+            // Mudar ícone do botão
+            const icon = menuToggle.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        }
+
+        // Renderiza os itens do menu
+        function renderMenuItems() {
+            menuGrid.innerHTML = '';
+            
+            const filteredItems = menuItems.filter(item => item.category === currentCategory);
+            
+            if (filteredItems.length === 0) {
+                menuGrid.innerHTML = '<p style="text-align: center; width: 100%; padding: 40px 20px; color: #666;">Nenhum item nesta categoria.</p>';
+                return;
+            }
+            
+            filteredItems.forEach(item => {
+                const menuItemElement = document.createElement('div');
+                menuItemElement.className = 'menu-item';
+                menuItemElement.dataset.id = item.id;
+                menuItemElement.dataset.category = item.category;
+                
+                menuItemElement.innerHTML = `
+                    <div class="item-image">
+                        <img src="${item.image}" alt="${item.name}">
+                    </div>
+                    <div class="item-info">
+                        <h3>${item.name}</h3>
+                        <p>${item.description}</p>
+                        <div class="item-footer">
+                            <span class="price">R$ ${item.price.toFixed(2)}</span>
+                            <button class="add-to-cart" data-id="${item.id}">
+                                Pedir
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                menuGrid.appendChild(menuItemElement);
+            });
+            
+            // Adiciona event listeners aos botões "Adicionar ao Carrinho"
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const itemId = parseInt(e.currentTarget.dataset.id);
+                    addToCart(itemId);
+                });
+            });
+        }
+
+        // Adiciona item ao carrinho
+        function addToCart(itemId) {
+            const item = menuItems.find(i => i.id === itemId);
+            const existingItem = cart.find(i => i.id === itemId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...item,
+                    quantity: 1
+                });
+            }
+            
+            updateCartDisplay();
+            saveCartToLocalStorage();
+            
+            // Feedback visual
+            const button = document.querySelector(`.add-to-cart[data-id="${itemId}"]`);
+            const originalText = button.innerHTML;
+            button.innerHTML = '✓ Adicionado!';
+            button.style.backgroundColor = 'var(--success)';
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.style.backgroundColor = 'var(--primary)';
+            }, 1500);
+        }
+
+        // Remove item do carrinho
+        function removeFromCart(itemId) {
+            cart = cart.filter(item => item.id !== itemId);
+            updateCartDisplay();
+            saveCartToLocalStorage();
+        }
+
+        // Atualiza quantidade de item no carrinho
+        function updateQuantity(itemId, newQuantity) {
+            if (newQuantity < 1) {
+                removeFromCart(itemId);
+                return;
+            }
+            
+            const item = cart.find(i => i.id === itemId);
+            if (item) {
+                item.quantity = newQuantity;
+            }
+            
+            updateCartDisplay();
+            saveCartToLocalStorage();
+        }
+
+        // Atualiza exibição do carrinho
+        function updateCartDisplay() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                emptyCartMessage.style.display = 'block';
+                cartTotal.textContent = 'R$ 0,00';
+                return;
+            }
+            
+            emptyCartMessage.style.display = 'none';
+            
+            cart.forEach(item => {
+                const cartItemElement = document.createElement('div');
+                cartItemElement.className = 'cart-item';
+                
+                cartItemElement.innerHTML = `
+                    <div class="cart-item-image">
+                        <img src="${item.image}" alt="${item.name}">
+                    </div>
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <p>R$ ${item.price.toFixed(2)}</p>
+                    </div>
+                    <div class="cart-item-controls">
+                        <button class="quantity-btn decrease" data-id="${item.id}">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <span class="item-quantity">${item.quantity}</span>
+                        <button class="quantity-btn increase" data-id="${item.id}">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                        <button class="remove-item" data-id="${item.id}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                cartItems.appendChild(cartItemElement);
+            });
+            
+            // Adicionar event listeners aos controles
+            document.querySelectorAll('.decrease').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const itemId = parseInt(e.currentTarget.dataset.id);
+                    const item = cart.find(i => i.id === itemId);
+                    updateQuantity(itemId, item.quantity - 1);
+                });
+            });
+            
+            document.querySelectorAll('.increase').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const itemId = parseInt(e.currentTarget.dataset.id);
+                    const item = cart.find(i => i.id === itemId);
+                    updateQuantity(itemId, item.quantity + 1);
+                });
+            });
+            
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const itemId = parseInt(e.currentTarget.dataset.id);
+                    removeFromCart(itemId);
+                });
+            });
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.textContent = `R$ ${total.toFixed(2)}`;
+            
+            // Verificar se há scroll no carrinho em mobile
+            if (window.innerWidth <= 768) {
+                checkCartScroll();
+            }
+        }
+
+        // Verificar se há scroll no carrinho
+        function checkCartScroll() {
+            const cartItemsContainer = document.querySelector('.cart-items');
+            if (cartItemsContainer.scrollHeight > cartItemsContainer.clientHeight) {
+                cartItemsContainer.classList.add('has-scroll');
+            } else {
+                cartItemsContainer.classList.remove('has-scroll');
+            }
+        }
+
+        // Alterna visibilidade do carrinho
+        function toggleCart() {
+            const isActive = cartSidebar.classList.contains('active');
+            
+            if (window.innerWidth <= 768) {
+                // Em mobile, usa animação de baixo para cima
+                if (isActive) {
+                    cartSidebar.style.bottom = '-100%';
+                    setTimeout(() => {
+                        cartSidebar.classList.remove('active');
+                        cartOverlay.classList.remove('active');
+                        document.body.style.overflow = 'auto';
+                    }, 300);
+                } else {
+                    cartSidebar.classList.add('active');
+                    cartOverlay.classList.add('active');
+                    cartSidebar.style.bottom = '0';
+                    document.body.style.overflow = 'hidden';
+                    setTimeout(checkCartScroll, 100);
+                }
+            } else {
+                // Em desktop, usa animação padrão
+                cartSidebar.classList.toggle('active');
+                cartOverlay.classList.toggle('active');
+                document.body.style.overflow = isActive ? 'auto' : 'hidden';
+            }
+        }
+
+        // Abre o modal de checkout - FUNÇÃO CORRIGIDA
+        function openCheckoutModal() {
+            console.log('Abrindo modal de checkout...');
+            
+            if (cart.length === 0) {
+                alert('Seu carrinho está vazio! Adicione itens antes de finalizar.');
+                return;
+            }
+            
+            // Fechar carrinho se estiver aberto
+            if (cartSidebar.classList.contains('active')) {
+                toggleCart();
+            }
+            
+            // Garantir que o modal seja exibido
+            checkoutModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Resetar formulário
+            customerForm.reset();
+            document.getElementById('paymentCash').checked = true;
+            pendingOrderData = null;
+            
+            // Focar no primeiro campo
+            setTimeout(() => {
+                const nameField = document.getElementById('customerName');
+                if (nameField) {
+                    nameField.focus();
+                }
+            }, 300);
+            
+            console.log('Modal de checkout aberto');
+        }
+
+        // Fecha o modal de checkout - FUNÇÃO CORRIGIDA
+        function closeCheckoutModal() {
+            console.log('Fechando modal de checkout...');
+            checkoutModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            pendingOrderData = null;
+        }
+
+        // Envia pedido via WhatsApp
+        function sendOrderViaWhatsApp() {
+            console.log('Enviando pedido via WhatsApp...');
+            
+            // Validar formulário
+            const customerName = document.getElementById('customerName').value.trim();
+            const customerPhone = document.getElementById('customerPhone').value.trim();
+            const customerAddress = document.getElementById('customerAddress').value.trim();
+            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+            
+            if (!customerName || !customerPhone || !customerAddress) {
+                alert('Por favor, preencha todos os campos obrigatórios (*)');
+                return;
+            }
+            
+            const changeFor = document.getElementById('changeFor').value.trim();
+            const customerNotes = document.getElementById('customerNotes').value.trim();
+            
+            pendingOrderData = {
+                customerName,
+                customerPhone,
+                customerAddress,
+                paymentMethod,
+                changeFor,
+                customerNotes
+            };
+            
+            // Se o pagamento for PIX, mostrar modal de chave PIX
+            if (pendingOrderData.paymentMethod === 'PIX') {
+                checkoutModal.classList.remove('active');
+                pixModal.classList.add('active');
+                return;
+            }
+            
+            // Se não for PIX, enviar direto
+            sendFinalOrder(pendingOrderData);
+        }
+
+        // Função para copiar chave PIX
+        function copyPixKey() {
+            const pixKey = pixKeyValue.textContent;
+            
+            navigator.clipboard.writeText(pixKey).then(() => {
+                // Atualizar ambos os botões
+                copyPixBtnDesktop.innerHTML = '<i class="fas fa-check"></i> Chave Copiada!';
+                copyPixBtnDesktop.classList.add('copied');
+                copyPixBtnMobile.innerHTML = '<i class="fas fa-check"></i> Chave Copiada!';
+                copyPixBtnMobile.classList.add('copied');
+                
+                setTimeout(() => {
+                    copyPixBtnDesktop.innerHTML = '<i class="far fa-copy"></i> Copiar Chave PIX';
+                    copyPixBtnDesktop.classList.remove('copied');
+                    copyPixBtnMobile.innerHTML = '<i class="far fa-copy"></i> Copiar Chave PIX';
+                    copyPixBtnMobile.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Erro ao copiar: ', err);
+                // Fallback para navegadores mais antigos
+                const textArea = document.createElement('textarea');
+                textArea.value = pixKey;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                
+                copyPixBtnDesktop.innerHTML = '<i class="fas fa-check"></i> Chave Copiada!';
+                copyPixBtnDesktop.classList.add('copied');
+                copyPixBtnMobile.innerHTML = '<i class="fas fa-check"></i> Chave Copiada!';
+                copyPixBtnMobile.classList.add('copied');
+                
+                setTimeout(() => {
+                    copyPixBtnDesktop.innerHTML = '<i class="far fa-copy"></i> Copiar Chave PIX';
+                    copyPixBtnDesktop.classList.remove('copied');
+                    copyPixBtnMobile.innerHTML = '<i class="far fa-copy"></i> Copiar Chave PIX';
+                    copyPixBtnMobile.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // Função para enviar pedido PIX via WhatsApp
+        function sendPixOrderViaWhatsApp() {
+            if (!pendingOrderData) {
+                alert('Erro: Dados do pedido não encontrados. Por favor, preencha o formulário novamente.');
+                return;
+            }
+            
+            const { customerName, customerPhone, customerAddress, paymentMethod, changeFor, customerNotes } = pendingOrderData;
+            
+            // Usar o telefone do rodapé
+            let phoneNumber = '5587981193590'; // Default
+            
+            let message = `*PEDIDO LA CASA BURGER - PAGAMENTO PIX*\n\n`;
+            message += `*Dados do Cliente:*\n`;
+            message += `Nome: ${customerName}\n`;
+            message += `Telefone: ${customerPhone}\n`;
+            message += `Endereço: ${customerAddress}\n\n`;
+            
+            message += `*Itens do Pedido:*\n`;
+            cart.forEach((item, index) => {
+                message += `${index + 1}. ${item.name} x${item.quantity} - R$ ${(item.price * item.quantity).toFixed(2)}\n`;
+            });
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            message += `\n*Total: R$ ${total.toFixed(2)}*\n\n`;
+            
+            message += `*Informações de Pagamento:*\n`;
+            message += `Forma de pagamento: ${paymentMethod}\n`;
+            message += `Chave PIX: ${pixKeyValue.textContent}\n`;
+            message += `\n*Pagamento via PIX realizado!*\n`;
+            
+            if (customerNotes) {
+                message += `\n*Observações:*\n${customerNotes}\n`;
+            }
+            
+            message += `\n---\n`;
+            message += `*INSTRUÇÕES:*\n`;
+            message += `1. Pedido será enviado após confirmação do pagamento\n`;
+            message += `2. Envie o comprovante neste chat\n`;
+            message += `3. Tempo de preparo: 30-40 minutos\n`;
+            
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            
+            window.open(whatsappURL, '_blank');
+            
+            // Limpar carrinho e dados
+            cart = [];
+            updateCartDisplay();
+            saveCartToLocalStorage();
+            
+            // Fechar modais
+            pixModal.classList.remove('active');
+            checkoutModal.classList.remove('active');
+            customerForm.reset();
+            document.getElementById('paymentCash').checked = true;
+            pendingOrderData = null;
+            
+            // Feedback ao usuário
+            setTimeout(() => {
+                alert('Pedido enviado! Agora faça o pagamento PIX e envie o comprovante no WhatsApp.');
+            }, 500);
+        }
+
+        // Função para enviar pedido (não PIX)
+        function sendFinalOrder(orderData) {
+            const { customerName, customerPhone, customerAddress, paymentMethod, changeFor, customerNotes } = orderData;
+            
+            // Usar o telefone do rodapé
+            let phoneNumber = '5587981193590'; // Default
+            
+            let message = `*PEDIDO LA CASA BURGER*\n\n`;
+            message += `*Dados do Cliente:*\n`;
+            message += `Nome: ${customerName}\n`;
+            message += `Telefone: ${customerPhone}\n`;
+            message += `Endereço: ${customerAddress}\n\n`;
+            
+            message += `*Itens do Pedido:*\n`;
+            cart.forEach((item, index) => {
+                message += `${index + 1}. ${item.name} x${item.quantity} - R$ ${(item.price * item.quantity).toFixed(2)}\n`;
+            });
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            message += `\n*Total: R$ ${total.toFixed(2)}*\n\n`;
+            
+            message += `*Informações de Pagamento:*\n`;
+            message += `Forma de pagamento: ${paymentMethod}\n`;
+            if (changeFor && paymentMethod === 'Dinheiro') {
+                message += `Troco para: ${changeFor}\n`;
+            }
+            
+            if (customerNotes) {
+                message += `\n*Observações:*\n${customerNotes}\n`;
+            }
+            
+            message += `\n*Obrigado pelo pedido!*`;
+            
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            
+            window.open(whatsappURL, '_blank');
+            
+            cart = [];
+            updateCartDisplay();
+            saveCartToLocalStorage();
+            
+            closeCheckoutModal();
+            
+            customerForm.reset();
+            document.getElementById('paymentCash').checked = true;
+            pendingOrderData = null;
+        }
+
+        // Salva carrinho no localStorage
+        function saveCartToLocalStorage() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+    </script>
+</body>
+</html>
